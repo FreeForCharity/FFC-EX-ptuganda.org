@@ -72,6 +72,8 @@ def fix_forms(f: Path) -> bool:
         )
 
     s = FORM_RE.sub(rep, s)
+    if vol:
+        s = s.replace("Fill the\u00a0Form", "Email us below.")
     if s != s0 and "ffc-contact-alt-css" not in s:
         s = s.replace("</head>", CSS + "</head>", 1)
     if s != s0:
@@ -105,6 +107,7 @@ HOME_FIXES = [
     ("<p>!&#8211; /wp:divi/placeholder &#8212;</p>", ""),
     ("pCOMMUNITY PEACE, OUR DESTINY/p", "<p>COMMUNITY PEACE, OUR DESTINY</p>"),
     ("pContact Us/p", "<p>Contact Us</p>"),
+    ("h1Our Programs/h1", "<h1>Our Programs</h1>"),
     (
         "h1 class=gutentor-single-item-titleCommunity Peace Our Destiny/h1",
         '<h1 class="gutentor-single-item-title">Community Peace Our Destiny</h1>',
@@ -119,7 +122,7 @@ def fix_home(f: Path) -> bool:
     s = re.sub(r"h1 class=(gutentor-title)([^<>]*?)/h1", r'<h1 class="\1">\2</h1>', s)
     s = re.sub(r"(?<=>)pspan([^<>]*?)/span/p", r"<p><span>\1</span></p>", s)
     s = re.sub(
-        r"(?<=>)pa href=/index\.php/programs/spanREAD MORE→/span/a/p",
+        r"pa href=/index\.php/programs/spanREAD MORE→/span/a/p",
         '<p><a href="programs/"><span>READ MORE→</span></a></p>',
         s,
     )
