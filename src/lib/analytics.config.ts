@@ -9,4 +9,4 @@
  * The explicit `: string` keeps TypeScript from narrowing the constant to its
  * literal value, so empty-string checks against it type-check.
  */
-export const GTM_ID: string = 'GTM-TQ5H8HPR'
+export const GTM_ID: string = ''

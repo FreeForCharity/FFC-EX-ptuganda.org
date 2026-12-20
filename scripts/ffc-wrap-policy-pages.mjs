@@ -178,7 +178,39 @@ export function liftRelativeUrls(html, depth) {
     )
     .replace(/(\sstyle=)(?:"([^"]*)"|'([^']*)')/gi, (m, a, dq, sq) =>
       dq !== undefined ? `${a}"${liftCssUrls(dq, up)}"` : `${a}'${liftCssUrls(sq, up)}'`,
-    );
+    )
+    // WordPress importmap entries are document-relative ("./wp-content/...").
+    .replace(
+      /(<script\b[^>]*type=["']importmap["'][^>]*>)([\s\S]*?)(<\/script>)/gi,
+      (m, a, json, z) => a + json.replace(/"\.\/(?!\.)/g, `"${up}`) + z,
+    )
+    // Divi's late-CSS loader carries JSON-escaped paths (".\/wp-content\/...").
+    .replace(/"\.\\\/(wp-(?:content|includes)\\\/)/g, (m, rest) => `"${up.replace(/\//g, '\\/')}${rest}`);
+}
+
+/**
+ * The template's policy text links to its sibling policies and security.txt
+ * by root path (`/cookie-policy/`), which 404s on a github.io project preview.
+ * Page-relative links work on the preview and on the custom domain alike.
+ */
+export function relativePolicyLinks(html, depth) {
+  const up = '../'.repeat(depth);
+  const names = [...POLICY_ROUTES, '.well-known/security.txt'];
+  return String(html).replace(/(\shref=)(["'])\/([^"'#?]*)/gi, (m, a, q, path) => {
+    const bare = path.replace(/\/$/, '');
+    if (!names.includes(bare)) return m;
+    return `${a}${q}${up || './'}${path}`;
+  });
+}
+
+/**
+ * The shell is the home page, so its menu marks Home as the current page.
+ * Pages built from it (policy pages, the 404) are not Home.
+ */
+export function clearCurrentMenuItem(html) {
+  return String(html)
+    .replace(/(class=["'][^"']*?)\s*\bcurrent(?:-menu-item|_page_item)\b/gi, '$1')
+    .replace(/\saria-current=["']page["']/gi, '');
 }
 
 /**
@@ -214,7 +246,7 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
   if (!body || !region) return null;
   const block =
     `<div id="${WRAP_MARKER}" style="max-width:860px;margin:40px auto;padding:0 20px;` +
-    `line-height:1.7">${body}</div>`;
+    `line-height:1.7">${relativePolicyLinks(body, depth)}</div>`;
   // Lift only the shell's own URLs; the policy body's links are root-relative.
   let out =
     liftRelativeUrls(shell.slice(0, region[0]), depth) +
@@ -239,7 +271,7 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
       () => `</title><link rel="canonical" href="/${route}${depthOverride === 0 ? '' : '/'}">`,
     );
   }
-  return out;
+  return clearCurrentMenuItem(out);
 }
 
 /** A page Next.js rendered (it loads /_next/ chunks), not a cloned WordPress page. */
