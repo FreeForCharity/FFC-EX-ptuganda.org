@@ -4,12 +4,12 @@ import { test, expect } from '@playwright/test'
 const OLD_HOST = 'ptuganda.org'
 const PAGES: string[] = [
   '/',
-  '/10-luchshih-kazino-onlayn-2026-sravnenie-platform-i-bonusnyh-programm/',
   '/13-09-2023-mbuya/',
   '/19th-september-fathers-birthday/',
-  '/1win-bukmekerskaya-kontora-vhod/',
-  '/1win-online-betting-and-casino-official-site-in-india/',
-  '/1xbet-turkiye-de-para-yatirma-ve-cekme-yontemleri/',
+  '/about/',
+  '/contact/',
+  '/donate/',
+  '/blog/',
   '/521-2/',
   '/privacy-policy/',
   '/cookie-policy/',
