@@ -360,6 +360,35 @@ for f in ROOT.rglob("*.html"):
         changed += 1
 print(f"cleaned {changed} pages; {len(real)} real posts kept")
 
+# drop pagination links whose target page no longer exists (spam removal
+# shortened the archives, so "Older Entries" / rel=next can point past the end)
+PAGE_HREF = re.compile(r'href="([^"]*page/\d+/)"')
+
+
+def dead_target(f, href):
+    if href.startswith(("http:", "https:", "//", "/")):
+        return False
+    return not (f.parent / href / "index.html").resolve().exists()
+
+
+fixed = 0
+for f in ROOT.rglob("*.html"):
+    rel = f.relative_to(ROOT).parts
+    if rel[0] in ("wp-content", "wp-includes", "wp-admin", "_ffc-assets"):
+        continue
+    t = read(f)
+    if "page/" not in t:
+        continue
+    o = t
+    t = re.sub(r'<link[^>]*rel="next"[^>]*>\s*',
+               lambda m: "" if any(dead_target(f, h) for h in PAGE_HREF.findall(m.group(0))) else m.group(0), t)
+    t = re.sub(r'<a [^>]*href="[^"]*page/\d+/"[^>]*>[^<]*</a>',
+               lambda m: "" if any(dead_target(f, h) for h in PAGE_HREF.findall(m.group(0))) else m.group(0), t)
+    if t != o:
+        write(f, t)
+        fixed += 1
+print(f"dead pagination links removed on {fixed} pages")
+
 # report anything left
 left = []
 for f in ROOT.rglob("*.html"):
