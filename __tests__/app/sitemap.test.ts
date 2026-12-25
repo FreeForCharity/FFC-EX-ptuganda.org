@@ -69,7 +69,7 @@ describe('sitemap.ts', () => {
   it('discovers the pages that are actually on disk', () => {
     const onDisk = fs
       .readdirSync(PUBLIC_DIR, { withFileTypes: true })
-      .filter((e) => e.isDirectory() && !/^[._]/.test(e.name))
+      .filter((e) => e.isDirectory() && !/^(?:[._]|search$)/.test(e.name))
       .filter((e) => fs.existsSync(path.join(PUBLIC_DIR, e.name, 'index.html'))).length
 
     if (onDisk === 0) return // a repo with no capture yet has nothing to check
