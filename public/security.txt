@@ -12,7 +12,7 @@
 Contact: mailto:info@peacetogetheruganda.org
 Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://freeforcharity.github.io/FFC-EX-ptuganda.org/.well-known/security.txt
-Canonical: https://freeforcharity.github.io/FFC-EX-ptuganda.org/security.txt
-Policy: https://freeforcharity.github.io/FFC-EX-ptuganda.org/vulnerability-disclosure-policy
-Acknowledgments: https://freeforcharity.github.io/FFC-EX-ptuganda.org/security-acknowledgements
+Canonical: https://ptuganda.org/.well-known/security.txt
+Canonical: https://ptuganda.org/security.txt
+Policy: https://ptuganda.org/vulnerability-disclosure-policy
+Acknowledgments: https://ptuganda.org/security-acknowledgements

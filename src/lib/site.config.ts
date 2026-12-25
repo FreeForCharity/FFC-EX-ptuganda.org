@@ -186,7 +186,7 @@ export const siteConfig: SiteConfig = {
     'Peace Together Uganda (PTU) is a not-for-profit organization in Pader, Uganda, building a community where every person engages in the lobby for sustainable peace and unity.',
   shortDescription:
     'Peace Together Uganda (PTU) works for community peace, education and unity in Pader, Uganda.',
-  url: 'https://freeforcharity.github.io',
+  url: 'https://ptuganda.org',
   twitterHandle: '',
   contactEmail: 'info@peacetogetheruganda.org',
   keywords: ['nonprofit', 'charity', 'donate', 'volunteer', 'Peace Together Uganda'],
