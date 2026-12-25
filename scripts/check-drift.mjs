@@ -543,17 +543,22 @@ async function checkSecurityTxtSync(siteConfig) {
   // so root-level lines would name files this repo never serves.
   const cname = (await readIfExists(join(PUBLIC_DIR, 'CNAME')))?.trim() || null
   const projectPathOnly = !cname && /\.github\.io$/i.test(hostnameOf(origin) ?? '')
+  // With a custom domain the site is served from the root alone.
   const expectedLines = [
     siteConfig.contactEmail ? `Contact: mailto:${siteConfig.contactEmail}` : null,
     'Preferred-Languages: en',
     projectPathOnly ? null : `Canonical: ${origin}/.well-known/security.txt`,
     projectPathOnly ? null : `Canonical: ${origin}/security.txt`,
-    `Canonical: ${origin}${GITHUB_PAGES_PROJECT_PATH}/.well-known/security.txt`,
-    `Canonical: ${origin}${GITHUB_PAGES_PROJECT_PATH}/security.txt`,
+    cname ? null : `Canonical: ${origin}${GITHUB_PAGES_PROJECT_PATH}/.well-known/security.txt`,
+    cname ? null : `Canonical: ${origin}${GITHUB_PAGES_PROJECT_PATH}/security.txt`,
     projectPathOnly ? null : `Policy: ${origin}${siteConfig.vulnerabilityDisclosurePath}`,
-    `Policy: ${origin}${GITHUB_PAGES_PROJECT_PATH}${siteConfig.vulnerabilityDisclosurePath}`,
+    cname
+      ? null
+      : `Policy: ${origin}${GITHUB_PAGES_PROJECT_PATH}${siteConfig.vulnerabilityDisclosurePath}`,
     projectPathOnly ? null : `Acknowledgments: ${origin}/security-acknowledgements`,
-    `Acknowledgments: ${origin}${GITHUB_PAGES_PROJECT_PATH}/security-acknowledgements`,
+    cname
+      ? null
+      : `Acknowledgments: ${origin}${GITHUB_PAGES_PROJECT_PATH}/security-acknowledgements`,
   ].filter(Boolean)
 
   for (const line of expectedLines) {

@@ -23,7 +23,10 @@ import { clearCurrentMenuItem, contentRegion } from './ffc-wrap-policy-pages.mjs
 export const NOT_FOUND_MARKER = 'ffc-site-404'
 const REPO_PATH = '/FFC-EX-ptuganda.org/'
 
-export function build404(shellHtml) {
+// With onDomain (public/CNAME is there, so the site is built for the domain's
+// root) the base is always "/" and the page can be plain HTML, which search
+// engines and visitors without scripts can read too.
+export function build404(shellHtml, onDomain = false) {
   const shell = String(shellHtml)
   const region = contentRegion(shell)
   if (!region) return null
@@ -58,6 +61,11 @@ export function build404(shellHtml) {
   const head = /<head(\s[^>]*)?>/i.exec(out)
   if (!head) return null
   const cut = head.index + head[0].length
+  if (onDomain) {
+    return (
+      out.slice(0, cut) + '<meta name="robots" content="noindex"><base href="/">' + out.slice(cut)
+    )
+  }
   const rest = JSON.stringify(out.slice(cut))
     .replace(/<\//g, '<\\/')
     .replace(/<!--/g, '<\\!--')
@@ -75,7 +83,7 @@ export function build404(shellHtml) {
 export function writeSite404(outDir) {
   const shellPath = join(outDir, 'index.html')
   if (!existsSync(shellPath)) return []
-  const page = build404(readFileSync(shellPath, 'utf8'))
+  const page = build404(readFileSync(shellPath, 'utf8'), existsSync(join(outDir, 'CNAME')))
   if (!page) return []
   const written = []
   const p = join(outDir, '404.html')

@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else "public")
-EMAIL = "info@peacetogetheruganda.org"
+EMAIL = "info@ptuganda.org"
 PHONES = [("+256 782 756 190", "+256782756190"), ("+256 703 617 484", "+256703617484")]
 
 
