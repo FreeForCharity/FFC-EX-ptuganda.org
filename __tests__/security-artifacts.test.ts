@@ -59,9 +59,10 @@ describe('deployable security artifacts', () => {
       expect(wellKnownPayload).not.toMatch(/^Contact:/m)
     }
     expect(wellKnownPayload).toContain('Preferred-Languages: en')
-    // No public/CNAME: the site is served only under the GitHub Pages project
-    // path, so every URL carries it.
-    const base = `${siteConfig.url}${GITHUB_PAGES_PROJECT_PATH}`
+    // deploy.yml reads the same signal: with public/CNAME the site is served at
+    // the domain's root, without it under the GitHub Pages project path.
+    const hasCname = existsSync(join(root, 'public/CNAME'))
+    const base = `${siteConfig.url}${hasCname ? '' : GITHUB_PAGES_PROJECT_PATH}`
     expect(wellKnownPayload).toContain(`Canonical: ${base}/.well-known/security.txt`)
     expect(wellKnownPayload).toContain(`Canonical: ${base}/security.txt`)
     expect(wellKnownPayload).toContain(`Policy: ${base}${siteConfig.vulnerabilityDisclosurePath}`)
