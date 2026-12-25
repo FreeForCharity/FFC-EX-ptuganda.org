@@ -188,7 +188,7 @@ export const siteConfig: SiteConfig = {
     'Peace Together Uganda (PTU) works for community peace, education and unity in Pader, Uganda.',
   url: 'https://ptuganda.org',
   twitterHandle: '',
-  contactEmail: 'info@peacetogetheruganda.org',
+  contactEmail: 'info@ptuganda.org',
   keywords: ['nonprofit', 'charity', 'donate', 'volunteer', 'Peace Together Uganda'],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',

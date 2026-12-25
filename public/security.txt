@@ -9,7 +9,7 @@
 # template is served without a custom domain. Root Canonical lines cover custom
 # domains. The drift checker enforces matching payloads.
 
-Contact: mailto:info@peacetogetheruganda.org
+Contact: mailto:info@ptuganda.org
 Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://ptuganda.org/.well-known/security.txt
